@@ -2021,6 +2021,14 @@ int ai_big_maybe_enter_strafe_mode(const object *pl_objp, int weapon_objnum)
 			if ( !(sip->is_big_or_huge()) || (sip->flags[Ship::Info_Flags::Transport]) ) {
 				return 0;
 			}
+	}
+
+	// with expanded courage logic, only ships that pass a courage check respond to a big ship's fire by strafing it
+	if (The_mission.ai_profile()->flags[AI::Profile_Flags::Use_expanded_courage_logic] && !ai_passes_courage_check(aip)) {
+		return 0;
+	}
+
+	if ( OBJ_INDEX(parent_objp) != aip->target_objnum ) {
 			set_target_objnum(aip, OBJ_INDEX(parent_objp));
 	}
 
